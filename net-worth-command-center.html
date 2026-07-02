@@ -10,7 +10,7 @@
 :root{
   --bg:#100e0c; --surface:#181512; --surface2:#1f1b17;
   --line:#2c2620; --line2:#3a332b;
-  --text:#ece4d6; --muted:#9c9183; --faint:#6f655a;
+  --text:#ece4d6; --muted:#a89e8f; --faint:#968b7d;
   --gold:#c9a86a; --gold-soft:rgba(201,168,106,.10);
   --green:#7bbd9b; --red:#c98275; --blue:#86a0c2;
   --serif:"Spectral",Georgia,"Times New Roman",serif;
@@ -46,11 +46,12 @@ body{background:radial-gradient(900px 500px at 85% -10%, rgba(201,168,106,.06), 
 .kpi .v{font-family:var(--mono);font-weight:600;font-size:22px;margin-top:8px;letter-spacing:-.01em}
 .kpi .d{font-size:11.5px;color:var(--faint);margin-top:5px}
 .cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.cols > *{min-width:0}
 @media(max-width:820px){.cols{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .card h3{font-family:var(--display);font-weight:500;font-size:15px;margin-bottom:4px}
 .card .csub{font-size:11.5px;color:var(--faint);margin-bottom:14px}
-.chart-box{position:relative;height:260px}
+.chart-box{position:relative;height:260px;max-width:100%;overflow:hidden}
 .legend{margin-top:14px;display:flex;flex-direction:column;gap:7px}
 .legend .row{display:flex;align-items:center;gap:9px;font-size:12.5px}
 .legend .dot{width:10px;height:10px;border-radius:2px;flex:none}
@@ -109,6 +110,108 @@ tfoot td{padding:11px 12px;border-top:1px solid var(--line2);font-family:var(--m
 .footnote{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);font-style:italic;line-height:1.7}
 .snap-list{margin-top:12px;max-height:200px;overflow:auto}
 .snap-list table{min-width:0}
+/* ——— controls bar ——— */
+.ctrlbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:transparent;border:none;color:var(--muted);padding:11px 14px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--gold-soft);color:var(--gold)}
+.seg button:not(.on):hover{color:var(--text)}
+.btn{min-height:40px}
+.iconbtn{display:inline-flex;align-items:center;gap:7px}
+.iconbtn svg{width:15px;height:15px;flex:none}
+.badges{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.chip{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line2);border-radius:20px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+.chip.ok{color:var(--green);border-color:rgba(123,189,155,.45)}
+.chip.bad{color:var(--red);border-color:rgba(201,130,117,.5)}
+.chip.dim{color:var(--faint)}
+.nw .scen{display:none;font-family:var(--mono);font-size:10px;color:var(--red);margin-top:3px}
+body.stressed .nw .scen{display:block}
+/* ——— three pillars ——— */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:720px){.pillars{grid-template-columns:1fr}}
+.pillar{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.pillar::after{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;background:var(--gold);opacity:.5}
+.pillar .pn{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.pillar .pt{font-family:var(--display);font-size:16px;font-weight:500;margin-top:6px}
+.pillar .pv{font-family:var(--mono);font-weight:600;font-size:24px;margin-top:10px}
+.pillar .pd{font-size:11.5px;color:var(--muted);margin-top:5px}
+.pillar .pbar{height:5px;background:var(--surface2);border-radius:4px;border:1px solid var(--line);overflow:hidden;margin-top:12px}
+.pillar .pbar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.pillar-note{margin-top:12px;font-size:12px;color:var(--muted);font-style:italic}
+/* ——— stress panel ——— */
+.stress-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px}
+.stress-row .inp{background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:6px 8px;min-width:130px}
+.stress-row label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.stress-row select{padding:8px;font-family:var(--mono);font-size:12px}
+.scenchip{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);border-radius:20px;padding:5px 11px;color:var(--faint)}
+body.stressed .scenchip{color:var(--red);border-color:var(--red);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+body.stressed .kpis{outline:1px dashed rgba(201,130,117,.5);outline-offset:6px;border-radius:12px}
+/* ——— mortgage amortization ——— */
+.mort{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:var(--surface2)}
+.mort .mh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline}
+.mort .mn{font-family:var(--display);font-size:14px}
+.mort .ms{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mort .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:11px}
+.mort .mgrid label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.mort .mgrid .inp{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 6px}
+.mort .mstat{font-family:var(--mono);font-size:12px;color:var(--text);padding-top:7px}
+.mort .mstat .l{color:var(--muted);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:2px}
+.mort .bar{margin:12px 0 6px}
+/* ——— reality check ——— */
+.rc-grid{display:flex;flex-wrap:wrap;gap:22px;margin-top:12px}
+.rc-grid > div{display:flex;flex-direction:column;gap:3px}
+.rc-grid .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.rc-grid .v{font-family:var(--mono);font-size:17px}
+.rc-seq{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line2)}
+.rc-seq .sr{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:12px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rc-seq .sr:last-child{border-bottom:none}
+.rc-seq .sr .who{color:var(--text)}
+.ordsel{display:flex;align-items:center;gap:9px;margin-top:10px;flex-wrap:wrap}
+.ordsel label{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ordsel select{width:auto;background:var(--surface2);border:1px solid var(--line2);font-family:var(--mono);font-size:12px;padding:9px 10px;min-height:40px}
+/* ——— backfill snapshot ——— */
+.backfill{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2)}
+.backfill label{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.backfill .inp{background:var(--surface2);border:1px solid var(--line);border-radius:9px;padding:6px 6px}
+.backfill input[type=date]{font-family:var(--mono);color-scheme:dark}
+/* ——— confirm-before-delete ——— */
+.del{min-width:40px;min-height:40px}
+.del.armed,.btn.armed{color:var(--red)!important;border-color:var(--red)!important;background:rgba(201,130,117,.10)!important;font-family:var(--mono);font-size:10px;letter-spacing:.04em}
+/* ——— privacy mode ——— */
+body.priv input[type=number]{filter:blur(6px)}
+body.priv input[type=number]:focus{filter:none}
+body.priv #ioBox{filter:blur(5px)}
+body.priv #ioBox:focus{filter:none}
+/* ——— phone ——— */
+@media(max-width:430px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi .v{font-size:17px}
+  .pillar .pv{font-size:20px}
+  .nw{text-align:left;min-width:0}
+  .badges{justify-content:flex-start}
+}
+/* ——— print summary ——— */
+#printView{display:none}
+@media print{
+  body{background:#fff!important;color:#111;padding:24px}
+  .wrap{display:none!important}
+  #printView{display:block;color:#111;font-family:var(--serif);max-width:720px;margin:0 auto}
+}
+#printView .pv-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#8a6d2f}
+#printView h1{font-family:var(--display);font-weight:500;font-size:30px;margin:4px 0 2px}
+#printView .pv-date{font-size:12px;color:#666;font-style:italic;margin-bottom:18px}
+#printView h2{font-family:var(--display);font-weight:500;font-size:15px;margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid #ddd}
+#printView table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:0}
+#printView th{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#777;text-align:left;padding:6px 8px;border-bottom:1px solid #ccc}
+#printView td{padding:6px 8px;border-bottom:1px solid #eee;color:#111}
+#printView td.r,#printView th.r{text-align:right;font-family:var(--mono)}
+#printView .pv-hero{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 4px}
+#printView .pv-hero .l{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#777;display:block}
+#printView .pv-hero .v{font-family:var(--mono);font-size:20px;font-weight:600;color:#111}
+#printView .pv-bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:6px 0 2px}
+#printView .pv-bar i{display:block;height:100%;background:#8a6d2f}
+#printView .pv-foot{margin-top:22px;padding-top:10px;border-top:1px solid #ddd;font-size:10.5px;color:#888;font-style:italic}
 </style>
 </head>
 <body>
@@ -120,19 +223,49 @@ tfoot td{padding:11px 12px;border-top:1px solid var(--line2);font-family:var(--m
       <div class="sub">Balance sheet, cash flow & the road to ownership by 35 · financial independence by 40</div>
     </div>
     <div class="nw">
-      <div class="lbl">Current Net Worth (AED)</div>
+      <div class="lbl" id="nwLbl">Current Net Worth (AED)</div>
       <div class="val" id="nwVal">—</div>
+      <div class="scen" id="nwScen"></div>
       <div class="meta">After all commitments: <span id="nwCommit">—</span></div>
       <div class="fx" id="fxLine">USD/AED 3.6725 (pegged)</div>
       <div class="save" id="saveState">Loading…</div>
+      <div class="badges" id="paceBadges"></div>
     </div>
   </header>
+
+  <div class="ctrlbar">
+    <div class="seg" id="viewSeg" role="group" aria-label="Ownership view">
+      <button data-view="net" class="on">My net share</button>
+      <button data-view="gross">Household (gross)</button>
+    </div>
+    <button class="btn ghost iconbtn" id="privacyBtn" aria-pressed="false" title="Blur every figure on screen">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="privacyLbl">Privacy</span>
+    </button>
+    <button class="btn ghost" id="printBtn" title="Clean one-page summary — no editable ledger">Print Summary</button>
+  </div>
 
   <div class="banner" id="banner"><b>Seeded with placeholder values.</b> Replace every figure with your actual balances, then press <b>Take Snapshot</b>.</div>
 
   <section class="sec">
-    <div class="sec-h"><span class="n">01</span><h2>Position Summary</h2><span class="hint">live · all values in AED</span></div>
+    <div class="sec-h"><span class="n">01</span><h2>Position Summary</h2><span class="hint" id="viewHint">live · all values in AED</span></div>
     <div class="kpis" id="kpis"></div>
+    <div class="card" style="margin-top:14px">
+      <div class="stress-row">
+        <div style="margin-right:6px"><h3>Stress Test</h3><div class="csub" style="margin-bottom:0">What-if only — recomputes everything live, saves nothing.</div></div>
+        <div class="inp"><label>Equities shock</label><select id="stEq"><option value="0">none</option><option value="10">−10%</option><option value="20">−20%</option><option value="30">−30%</option><option value="40">−40%</option></select></div>
+        <div class="inp"><label>Crypto shock</label><select id="stCr"><option value="0">none</option><option value="30">−30%</option><option value="50">−50%</option><option value="80">−80%</option></select></div>
+        <div class="inp"><label>Real estate shock</label><select id="stRe"><option value="0">none</option><option value="10">−10%</option><option value="20">−20%</option><option value="30">−30%</option></select></div>
+        <button class="btn ghost" id="stReset">Clear</button>
+        <span class="scenchip" id="stChip">scenario · nothing saved</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><span class="n">02</span><h2>Three Pillars</h2><span class="hint">the holding-company structure you're building toward</span></div>
+    <div class="pillars" id="pillars"></div>
+    <div class="pillar-note" id="pillarNote"></div>
   </section>
 
   <section class="sec">
@@ -155,7 +288,7 @@ tfoot td{padding:11px 12px;border-top:1px solid var(--line2);font-family:var(--m
     <div class="cols">
       <div class="card">
         <h3>Net Worth Over Time</h3>
-        <div class="csub">Built from your snapshots. Take one each month to see the slope of the climb.</div>
+        <div class="csub">Solid gold = recorded snapshots. Dashed blue = the pace your liquid net worth must hold to hit the FI number by the target year — above it you're ahead, below it you're behind.</div>
         <div class="chart-box"><canvas id="trendChart"></canvas></div>
       </div>
       <div class="card">
@@ -174,6 +307,7 @@ tfoot td{padding:11px 12px;border-top:1px solid var(--line2);font-family:var(--m
         <th style="width:34%">Property</th><th class="r" style="width:24%">Market Value (AED)</th><th style="width:18%">Last Valued</th><th style="width:24%">Note</th>
       </tr></thead><tbody id="reBody"></tbody></table></div>
       <div class="re-sum" id="reSum"></div>
+      <div id="mortAmort"></div>
       <div class="csub" style="margin-top:16px;line-height:1.6"><b style="color:var(--gold)">Valuation workflow:</b> give me a property's name + specs and I value it from current Bayut / Property Finder comps and DLD transactions, then we log the figure and date here (refresh quarterly). Stake: enter the current value shown in the app. Off-plan (AGG TH-132) stays at cash paid-to-date until handover. USD/AED pegged ≈ 3.6725.</div>
     </div>
   </section>
@@ -182,26 +316,27 @@ tfoot td{padding:11px 12px;border-top:1px solid var(--line2);font-family:var(--m
     <div class="sec-h"><span class="n">05</span><h2>Assets</h2><span class="hint">edit any cell · set currency per row</span></div>
     <div class="tbl-wrap"><table>
       <thead><tr>
-        <th style="width:26%">Holding</th><th style="width:16%">Class</th><th style="width:9%">Ccy</th><th class="r" style="width:18%">Value</th>
-        <th style="width:8%">Liquid</th><th style="width:13%">Last Valued</th><th style="width:14%">Note</th><th style="width:4%"></th>
+        <th style="width:24%">Holding</th><th style="width:14%">Class</th><th style="width:8%">Ccy</th><th class="r" style="width:16%">Value</th>
+        <th class="r" style="width:8%">Own %</th><th style="width:8%">Liquid</th><th style="width:12%">Last Valued</th><th style="width:12%">Note</th><th style="width:4%"></th>
       </tr></thead>
       <tbody id="assetBody"></tbody>
-      <tfoot><tr><td colspan="3">Total Assets (AED)</td><td class="r" id="assetTotal">—</td><td colspan="4"></td></tr></tfoot>
+      <tfoot><tr><td colspan="3" id="assetTotalLbl">Total Assets (AED)</td><td class="r" id="assetTotal">—</td><td colspan="5"></td></tr></tfoot>
     </table></div>
-    <div class="tbl-actions"><button class="btn" id="addAsset">+ Add Holding</button></div>
+    <div class="tbl-actions"><button class="btn" id="addAsset">+ Add Holding</button><button class="btn ghost" id="csvAssets">CSV Export</button><button class="btn ghost" id="ibkrBtn">Refresh from IBKR</button></div>
+    <div id="refreshPanel"></div>
   </section>
 
   <section class="sec">
     <div class="sec-h"><span class="n">06</span><h2>Liabilities & Commitments</h2><span class="hint">mortgages cut net worth, not liquidity</span></div>
     <div class="tbl-wrap"><table>
       <thead><tr>
-        <th style="width:26%">Obligation</th><th style="width:14%">Type</th><th style="width:9%">Ccy</th><th class="r" style="width:17%">Balance</th><th class="r" style="width:14%">Monthly</th>
-        <th style="width:12%">Due</th><th style="width:10%">Note</th><th style="width:4%"></th>
+        <th style="width:24%">Obligation</th><th style="width:13%">Type</th><th style="width:8%">Ccy</th><th class="r" style="width:15%">Balance</th><th class="r" style="width:12%">Monthly</th>
+        <th class="r" style="width:8%">Own %</th><th style="width:10%">Due</th><th style="width:8%">Note</th><th style="width:4%"></th>
       </tr></thead>
       <tbody id="liabBody"></tbody>
-      <tfoot><tr><td colspan="3">Total Liabilities (AED)</td><td class="r" id="liabTotal">—</td><td colspan="4"></td></tr></tfoot>
+      <tfoot><tr><td colspan="3" id="liabTotalLbl">Total Liabilities (AED)</td><td class="r" id="liabTotal">—</td><td colspan="5"></td></tr></tfoot>
     </table></div>
-    <div class="tbl-actions"><button class="btn" id="addLiab">+ Add Obligation</button></div>
+    <div class="tbl-actions"><button class="btn" id="addLiab">+ Add Obligation</button><button class="btn ghost" id="csvLiab">CSV Export</button></div>
   </section>
 
   <section class="sec">
@@ -224,8 +359,15 @@ tfoot td{padding:11px 12px;border-top:1px solid var(--line2);font-family:var(--m
     <div class="cols">
       <div class="card">
         <h3>Monthly Snapshot</h3>
-        <div class="csub">Freezes today's net worth into the trend line. Run it on the 1st of each month.</div>
+        <div class="csub">Freezes today's net worth (my-share basis, scenario shocks excluded) into the trend line. Run it on the 1st of each month.</div>
         <div class="tbl-actions"><button class="btn primary" id="snapBtn">Take Snapshot</button><button class="btn ghost" id="resetBtn">Reset to blank ledger</button></div>
+        <div class="backfill">
+          <div class="inp"><label>Backdate</label><input type="date" id="bfDate"></div>
+          <div class="inp"><label>Net worth · blank = current</label><input type="number" id="bfNW" placeholder="—"></div>
+          <div class="inp"><label>Liquid NW · blank = current</label><input type="number" id="bfLiq" placeholder="—"></div>
+          <div class="inp" style="border:none;background:none;padding:0;display:flex;align-items:flex-end"><button class="btn" id="bfBtn" style="width:100%">Add Backdated</button></div>
+        </div>
+        <div class="csub" style="margin-top:8px;margin-bottom:0">Backfill 6–12 past months in one sitting: pick a date, type the net worth you had then, add. Same-date entries are replaced.</div>
         <div class="snap-list tbl-wrap" id="snapList" style="display:none"></div>
       </div>
       <div class="card backup">
@@ -237,8 +379,10 @@ tfoot td{padding:11px 12px;border-top:1px solid var(--line2);font-family:var(--m
     </div>
   </section>
 
-  <div class="footnote">Assets are held in native currency (AED/USD) and converted to AED at the pegged USD rate. Off-plan property is carried at cash paid-to-date; remaining installments are future commitments. Mortgages reduce net worth but not liquid net worth (matched against the property, serviced from income). "Investable" = liquid assets − short-term current debt; it excludes property equity, mortgages and the ring-fenced handover fund. AGG construction contributions are treated as a cash outflow that builds property equity. Tracking tool, not investment advice; all figures user-entered.</div>
+  <div class="footnote">Assets are held in native currency (AED/USD) and converted to AED at the pegged USD rate. Off-plan property is carried at cash paid-to-date; remaining installments are future commitments. Mortgages reduce net worth but not liquid net worth (matched against the property, serviced from income). "Investable" = liquid assets − short-term current debt; it excludes property equity, mortgages and the ring-fenced handover fund. AGG construction contributions are treated as a cash outflow that builds property equity. Tracking tool, not investment advice; all figures user-entered. In "My net share" view every asset and liability is scaled by its Ownership % (co-owned positions count only your stake); "Household (gross)" shows the full figures. The Three Pillars roll up Public Equities, Real Estate <i>equity</i> (value − mortgages) and Private/Business capital; cash, money market, gold, crypto and collectibles are shown as Reserves &amp; other.</div>
 </div>
+
+<div id="printView"></div>
 
 <script>
 const KEYS={assets:"pncc:assets",liab:"pncc:liabilities",snaps:"pncc:snapshots",cfg:"pncc:settings",income:"pncc:income"};
@@ -280,19 +424,32 @@ const DEF_INCOME=[
  {id:"inc-r3",name:"Rent — Al Mamsha (P3)",type:"Rental",amount:27000,freq:"Annual",note:""},
  {id:"inc-stk",name:"Stake distributions",type:"Distribution",amount:570,freq:"Monthly",note:""}
 ];
-const DEF_CFG={usd:3.6725,annualSpend:102000,swr:3.5,ret:7,cryptoLow:8,cryptoHigh:12,bufferMonths:6,bizTarget:0,bizYear:2032,fiYear:2037};
+const DEF_CFG={usd:3.6725,annualSpend:102000,swr:3.5,ret:7,cryptoLow:8,cryptoHigh:12,bufferMonths:6,bizTarget:0,bizYear:2032,fiYear:2037,view:"net",privacy:false,goalPriority:"fi-first"};
 const DEF_SNAPS=[{date:"2026-06-06",nw:3382257.5,liq:1080470,assets:4486257.5,liab:1104000}];
 const SEED_TAG="seed-2026-06-06-3";
 
 let S={assets:[],liab:[],snaps:[],income:[],cfg:{...DEF_CFG}};
 let isExample=false, charts={alloc:null,trend:null};
+let STRESS={eq:0,crypto:0,re:0};   // scenario shocks, % drops — deliberately never persisted
+let PRIV=false;
 
 function id(){return Math.random().toString(36).slice(2,9)}
 function num(v){const n=parseFloat(v);return isNaN(n)?0:n}
 const fmt=new Intl.NumberFormat('en-AE',{maximumFractionDigits:0});
-const aed=v=>"AED "+fmt.format(Math.round(v||0));
+const aedRaw=v=>"AED "+fmt.format(Math.round(num(v)));
+const aed=v=>PRIV?"AED ••••":aedRaw(v);
 const rate=()=>num(S.cfg.usd)||3.6725;
 const toAED=(v,cur)=>cur==='USD'?num(v)*rate():num(v);
+const sdiv=(a,b,d=0)=>{if(!b)return d;const r=a/b;return isFinite(r)?r:d;};
+const clampPct=v=>Math.min(100,Math.max(0,num(v)));
+const shareOf=x=>x.ownershipPct==null?1:clampPct(x.ownershipPct)/100;
+const stressOn=()=>!!(STRESS.eq||STRESS.crypto||STRESS.re);
+function shockFor(cat){
+  if(cat==='Equities')return 1-STRESS.eq/100;
+  if(cat==='Crypto')return 1-STRESS.crypto/100;
+  if(cat==='Real Estate')return 1-STRESS.re/100;
+  return 1;
+}
 
 async function getKey(k,d){try{const r=await window.storage.get(k);if(r&&r.value!=null)return JSON.parse(r.value);}catch(e){}return d;}
 async function setKey(k,v){try{await window.storage.set(k,JSON.stringify(v));return true;}catch(e){return false;}}
@@ -306,38 +463,74 @@ function queueSave(){
 }
 function setSave(t,warn){const e=document.getElementById('saveState');e.textContent=t;e.className="save"+(warn?" warn":"");}
 
-function compute(){
-  const tA=S.assets.reduce((s,a)=>s+toAED(a.val,a.cur),0);
-  const liq=S.assets.filter(a=>a.liquid).reduce((s,a)=>s+toAED(a.val,a.cur),0);
-  const curL=S.liab.filter(l=>l.kind==='current').reduce((s,l)=>s+toAED(l.val,l.cur),0);
-  const mortL=S.liab.filter(l=>l.kind==='mortgage').reduce((s,l)=>s+toAED(l.val,l.cur),0);
-  const futL=S.liab.filter(l=>l.kind==='future').reduce((s,l)=>s+toAED(l.val,l.cur),0);
+// compute(o): o.view overrides cfg.view ('net'|'gross'); o.stress:false ignores the scenario shocks.
+// In 'net' view every asset/liability (balance AND payment) is scaled by its ownershipPct.
+// Liability balances are never shocked — debt doesn't shrink in a crash, which is what makes leverage bite.
+function compute(o={}){
+  const view=o.view||S.cfg.view||'net';
+  const st=o.stress!==false;
+  const sh=x=>view==='net'?shareOf(x):1;
+  const av=a=>toAED(a.val,a.cur)*sh(a)*(st?shockFor(a.cat):1);
+  const lv=l=>toAED(l.val,l.cur)*sh(l);
+  const lp=l=>toAED(l.pmt,l.cur)*sh(l);
+  const tA=S.assets.reduce((s,a)=>s+av(a),0);
+  const liq=S.assets.filter(a=>a.liquid).reduce((s,a)=>s+av(a),0);
+  const curL=S.liab.filter(l=>l.kind==='current').reduce((s,l)=>s+lv(l),0);
+  const mortL=S.liab.filter(l=>l.kind==='mortgage').reduce((s,l)=>s+lv(l),0);
+  const futL=S.liab.filter(l=>l.kind==='future').reduce((s,l)=>s+lv(l),0);
   const nowL=curL+mortL, totL=nowL+futL;
   const nwCur=tA-nowL, nwCommit=tA-totL, liqNW=liq-curL;
-  const alloc={}; S.assets.forEach(a=>{alloc[a.cat]=(alloc[a.cat]||0)+toAED(a.val,a.cur)});
+  const alloc={}; S.assets.forEach(a=>{alloc[a.cat]=(alloc[a.cat]||0)+av(a)});
   const crypto=alloc["Crypto"]||0, equities=alloc["Equities"]||0;
   const buffer=(alloc["Cash"]||0)+(alloc["Money Market"]||0);
-  const reVal=alloc["Real Estate"]||0, reEquity=reVal-mortL, ltv=reVal>0?100*mortL/reVal:0;
-  const monthlyDebt=S.liab.reduce((s,l)=>s+toAED(l.pmt,l.cur),0);
+  const reVal=alloc["Real Estate"]||0, reEquity=reVal-mortL, ltv=sdiv(100*mortL,reVal,0);
+  const monthlyDebt=S.liab.reduce((s,l)=>s+lp(l),0);
   const incAnnual=S.income.reduce((s,x)=>s+(x.freq==='Monthly'?num(x.amount)*12:num(x.amount)),0);
   const incMo=incAnnual/12, liveMo=num(S.cfg.annualSpend)/12;
-  const mortMo=S.liab.filter(l=>l.kind==='mortgage').reduce((s,l)=>s+toAED(l.pmt,l.cur),0);
-  const curMo=S.liab.filter(l=>l.kind==='current').reduce((s,l)=>s+toAED(l.pmt,l.cur),0);
-  const aggMo=S.liab.filter(l=>l.kind==='future').reduce((s,l)=>s+toAED(l.pmt,l.cur),0);
+  const mortMo=S.liab.filter(l=>l.kind==='mortgage').reduce((s,l)=>s+lp(l),0);
+  const curMo=S.liab.filter(l=>l.kind==='current').reduce((s,l)=>s+lp(l),0);
+  const aggMo=S.liab.filter(l=>l.kind==='future').reduce((s,l)=>s+lp(l),0);
   const surplusBeforeCapital=incMo-liveMo-mortMo-curMo;
   const netCashMo=surplusBeforeCapital-aggMo;
   const savingsRate=incMo>0?100*Math.max(surplusBeforeCapital,0)/incMo:0;
   const drawdownMo=Math.max(-netCashMo,0);
-  return {tA,liq,curL,mortL,futL,nowL,totL,nwCur,nwCommit,liqNW,alloc,crypto,equities,buffer,reVal,reEquity,ltv,monthlyDebt,
-    incAnnual,incMo,liveMo,mortMo,curMo,aggMo,surplusBeforeCapital,netCashMo,savingsRate,drawdownMo};
+  const pubEq=equities, privCap=alloc["Private / SAFE"]||0;
+  const pillarOther=tA-pubEq-reVal-privCap;
+  return {view,stressed:st&&stressOn(),tA,liq,curL,mortL,futL,nowL,totL,nwCur,nwCommit,liqNW,alloc,crypto,equities,buffer,reVal,reEquity,ltv,monthlyDebt,
+    incAnnual,incMo,liveMo,mortMo,curMo,aggMo,surplusBeforeCapital,netCashMo,savingsRate,drawdownMo,pubEq,privCap,pillarOther};
+}
+
+// Trailing net-worth CAGR from snapshot history only (live figures excluded so a
+// stress scenario or an unsaved edit can never distort the growth number).
+function trailingCAGR(months){
+  const snaps=S.snaps.filter(s=>s&&s.date&&isFinite(num(s.nw))).sort((a,b)=>a.date.localeCompare(b.date));
+  if(snaps.length<2)return null;
+  const end=snaps[snaps.length-1];
+  const tgt=new Date(end.date); tgt.setMonth(tgt.getMonth()-months);
+  let best=null,bd=Infinity;
+  for(const s of snaps.slice(0,-1)){const d=Math.abs(new Date(s.date)-tgt);if(d<bd){bd=d;best=s;}}
+  if(!best)return null;
+  const days=(new Date(end.date)-new Date(best.date))/86400000;
+  if(days<months*30.44*0.6)return null;      // history too short to claim this window
+  const a=num(best.nw), b=num(end.nw);
+  if(a<=0||b<=0)return null;                 // CAGR meaningless across zero/negative NW
+  const g=Math.pow(b/a,365.25/days)-1;
+  return isFinite(g)?100*g:null;
 }
 
 function renderKPIs(m){
-  const cl=m.liq?100*m.crypto/m.liq:0, eq=m.liq?100*m.equities/m.liq:0;
+  const cl=m.liq>0?100*m.crypto/m.liq:0, eq=m.liq>0?100*m.equities/m.liq:0;
+  const viewTag=m.view==='net'?"my share":"household";
+  const g3=trailingCAGR(3), g12=trailingCAGR(12);
+  const gMain=g12!=null?g12:g3;
+  const gLbl=g12!=null?"12m":"3m";
   const cards=[
-    {k:"Current Net Worth",v:aed(m.nwCur),d:"Assets − all debt incl. mortgages",cls:""},
+    {k:"Current Net Worth",v:aed(m.nwCur),d:"Assets − all debt · "+viewTag,cls:""},
+    {k:"NW Growth (CAGR)",v:gMain!=null?(gMain>=0?"+":"")+gMain.toFixed(1)+"% "+gLbl:"—",
+     d:gMain!=null?("3m: "+(g3!=null?(g3>=0?"+":"")+g3.toFixed(1)+"%":"—")+" · 12m: "+(g12!=null?(g12>=0?"+":"")+g12.toFixed(1)+"%":"—")):"Backfill snapshots to unlock",
+     cls:gMain==null?"":gMain>=0?"green":"red"},
     {k:"Liquid Net Worth",v:aed(m.liqNW),d:"Investable now (ex-property)",cls:"green"},
-    {k:"Total Assets",v:aed(m.tA),d:S.assets.length+" holdings",cls:"blue"},
+    {k:"Total Assets",v:aed(m.tA),d:S.assets.length+" holdings · "+viewTag,cls:"blue"},
     {k:"Real Estate Equity",v:aed(m.reEquity),d:"LTV "+m.ltv.toFixed(0)+"% on "+aed(m.reVal),cls:"blue"},
     {k:"Debt + Commitments",v:aed(m.totL),d:aed(m.mortL)+" mortgages",cls:"red"},
     {k:"Future Funding Required",v:aed(m.futL),d:"AGG handover ring-fence",cls:"red"},
@@ -347,9 +540,15 @@ function renderKPIs(m){
     {k:"Equities / Liquid",v:eq.toFixed(1)+"%",d:"Core wealth engine",cls:"green"},
     {k:"Emergency Buffer",v:aed(m.buffer),d:bufferMonthsTxt(m.buffer),cls:""}
   ];
+  document.getElementById('nwLbl').textContent="Current Net Worth (AED) · "+(m.view==='net'?"My Share":"Household");
   document.getElementById('nwVal').textContent=aed(m.nwCur);
+  if(m.stressed){
+    const base=compute({stress:false}), d=m.nwCur-base.nwCur;
+    document.getElementById('nwScen').textContent="scenario · "+(d<0?"−":"+")+aed(Math.abs(d))+" vs actual "+aed(base.nwCur);
+  }
   document.getElementById('nwCommit').textContent=aed(m.nwCommit);
   document.getElementById('fxLine').textContent="USD/AED "+rate().toFixed(4)+" (pegged)";
+  document.getElementById('viewHint').textContent="live · all values in AED · "+(m.view==='net'?"my net share":"household gross")+(m.stressed?" · STRESSED SCENARIO":"");
   document.getElementById('kpis').innerHTML=cards.map(c=>`<div class="kpi ${c.cls}"><div class="k">${c.k}</div><div class="v">${c.v}</div><div class="d">${c.d}</div></div>`).join('');
 }
 function bufferMonthsTxt(buf){const mo=S.cfg.annualSpend>0?(buf/(S.cfg.annualSpend/12)):0;return S.cfg.annualSpend>0?mo.toFixed(1)+" months of spend":"Set annual spend below";}
@@ -363,6 +562,7 @@ function renderAssets(){
       <td><select data-f="cat">${CAT.map(c=>`<option ${c.k===a.cat?'selected':''}>${c.k}</option>`).join('')}</select></td>
       <td>${ccySel(a.cur||'AED')}</td>
       <td class="r"><input type="number" data-f="val" value="${a.val}"></td>
+      <td class="r"><input type="number" data-f="ownershipPct" min="0" max="100" value="${a.ownershipPct==null?100:a.ownershipPct}"></td>
       <td class="cell-chk"><input type="checkbox" data-f="liquid" ${a.liquid?'checked':''}></td>
       <td><input data-f="valued" value="${esc(a.valued||'')}" placeholder="—"></td>
       <td><input data-f="note" value="${esc(a.note||'')}"></td>
@@ -381,6 +581,7 @@ function renderLiab(){
       <td>${ccySel(l.cur||'AED')}</td>
       <td class="r"><input type="number" data-f="val" value="${l.val}"></td>
       <td class="r"><input type="number" data-f="pmt" value="${l.pmt||0}"></td>
+      <td class="r"><input type="number" data-f="ownershipPct" min="0" max="100" value="${l.ownershipPct==null?100:l.ownershipPct}"></td>
       <td><input data-f="due" value="${esc(l.due||'')}"></td>
       <td><input data-f="note" value="${esc(l.note||'')}"></td>
       <td><button class="del" data-del="l">×</button></td>
@@ -399,14 +600,78 @@ function renderIncome(){
 function esc(s){return String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 
 function renderRE(m){
+  const net=m.view==='net';
   const re=S.assets.filter(a=>a.cat==='Real Estate');
   document.getElementById('reBody').innerHTML=re.length
-    ? re.map(a=>`<tr><td>${esc(a.name)}</td><td class="r" style="font-family:var(--mono)">${aed(toAED(a.val,a.cur))}</td><td style="color:var(--muted);font-family:var(--mono);font-size:12px">${esc(a.valued||'—')}</td><td style="color:var(--faint)">${esc(a.note||'')}</td></tr>`).join('')
+    ? re.map(a=>{
+        const pc=a.ownershipPct==null?100:clampPct(a.ownershipPct);
+        const v=toAED(a.val,a.cur)*(net?pc/100:1)*shockFor(a.cat);
+        return `<tr><td>${esc(a.name)}${pc<100?` <span style="color:var(--gold);font-family:var(--mono);font-size:11px">· ${pc}%</span>`:''}</td><td class="r" style="font-family:var(--mono)">${aed(v)}</td><td style="color:var(--muted);font-family:var(--mono);font-size:12px">${esc(a.valued||'—')}</td><td style="color:var(--faint)">${esc(a.note||'')}</td></tr>`;
+      }).join('')
     : `<tr><td colspan="4" style="color:var(--faint)">No real estate logged yet.</td></tr>`;
   document.getElementById('reSum').innerHTML=[
-    ['Portfolio value',aed(m.reVal)],['Mortgage debt',aed(m.mortL)],['Net equity',aed(m.reEquity)],
+    ['Portfolio value'+(net?' (my share)':''),aed(m.reVal)],['Mortgage debt',aed(m.mortL)],['Net equity',aed(m.reEquity)],
     ['Blended LTV',m.ltv.toFixed(1)+'%'],['Monthly debt service',aed(m.monthlyDebt)]
   ].map(([l,v])=>`<div><span class="l">${l}</span><span class="v">${v}</span></div>`).join('');
+}
+
+// Real amortization from outstanding balance, rate and actual payment.
+// Loan terms are contractual, so this always uses gross (household) figures.
+function mortStats(l){
+  const bal=toAED(l.val,l.cur), pmt=toAED(l.pmt,l.cur), orig=toAED(l.originalPrincipal,l.cur);
+  const i=num(l.rateAnnual)/1200;
+  let n=null, warn=null;
+  if(bal<=0)n=0;
+  else if(pmt<=0)warn="set the monthly payment to compute payoff";
+  else if(i<=0)n=bal/pmt;
+  else if(pmt<=bal*i)warn="payment ≤ monthly interest — balance never amortizes";
+  else n=Math.log(pmt/(pmt-bal*i))/Math.log(1+i);
+  const remInt=n!=null&&n>0?Math.max(0,n*pmt-bal):0;
+  let payoff=null;
+  if(n!=null&&n>0){const d=new Date();d.setMonth(d.getMonth()+Math.ceil(n));payoff=d.toLocaleDateString('en-GB',{month:'short',year:'numeric'});}
+  const prog=orig>0?Math.min(100,Math.max(0,100*(1-bal/orig))):null;
+  return {bal,pmt,orig,n,warn,remInt,payoff,prog};
+}
+function renderAmort(){
+  const morts=S.liab.filter(l=>l.kind==='mortgage');
+  document.getElementById('mortAmort').innerHTML=morts.map(l=>{
+    const st=mortStats(l);
+    const stat=st.warn
+      ?`<span style="color:var(--red)">${st.warn}</span>`
+      :st.n===0?`<span style="color:var(--green)">paid off</span>`
+      :`<div class="mstat"><span class="l">Months to payoff</span>${Math.ceil(st.n)} mo · ${st.payoff}</div>
+        <div class="mstat"><span class="l">Remaining interest</span>${aed(st.remInt)}</div>
+        <div class="mstat"><span class="l">Total to run off</span>${aed(st.bal+st.remInt)}</div>`;
+    return `<div class="mort" data-mort="${l.id}">
+      <div class="mh"><span class="mn">${esc(l.name)}</span><span class="ms">balance ${aed(st.bal)} · gross terms</span></div>
+      <div class="mgrid">
+        <div class="inp"><label>Original principal</label><input type="number" data-mf="originalPrincipal" value="${l.originalPrincipal||0}"></div>
+        <div class="inp"><label>Rate % p.a.</label><input type="number" step="0.05" data-mf="rateAnnual" value="${l.rateAnnual||0}"></div>
+        <div class="inp"><label>Term (months)</label><input type="number" data-mf="termMonths" value="${l.termMonths||0}"></div>
+        <div style="display:flex;flex-direction:column;justify-content:center;gap:4px">${st.warn||st.n===0?`<div class="mstat">${stat}</div>`:stat}</div>
+      </div>
+      ${st.prog!=null?`<div class="bar"><i style="width:${st.prog}%"></i></div><div class="ms">${st.prog.toFixed(0)}% of principal repaid${num(l.termMonths)>0&&st.n?` · ~${Math.max(0,num(l.termMonths)-Math.ceil(st.n))} of ${num(l.termMonths)} scheduled months behind you`:''}</div>`
+        :`<div class="ms" style="margin-top:9px;color:var(--faint)">Enter the original principal to see payoff progress.</div>`}
+    </div>`;
+  }).join('');
+}
+
+function renderPillars(m){
+  const nw=m.nwCur;
+  const pc=v=>nw>0?(100*v/nw).toFixed(1)+"% of net worth":"—";
+  const bw=v=>nw>0?Math.min(100,Math.max(0,100*v/nw)):0;
+  const P=[
+    ["I","Public Equities",m.pubEq,"Index core — the compounding engine"],
+    ["II","Real Estate Equity",m.reEquity,"Property value − mortgage debt"],
+    ["III","Private / Business Capital",m.privCap,"SAFEs today, operating businesses next"]
+  ];
+  document.getElementById('pillars').innerHTML=P.map(([n,t,v,d])=>`
+    <div class="pillar"><div class="pn">Pillar ${n}</div><div class="pt">${t}</div>
+    <div class="pv">${aed(v)}</div><div class="pd">${pc(v)} · ${d}</div>
+    <div class="pbar"><i style="width:${bw(v)}%"></i></div></div>`).join('');
+  const resv=m.pillarOther-m.crypto;
+  document.getElementById('pillarNote').textContent=
+    `Outside the pillars — reserves (cash, MMF, gold, collectibles): ${aed(resv)} · crypto: ${aed(m.crypto)} · less current debt: ${aed(m.curL)}. Pillars + reserves + crypto − current debt = net worth.`;
 }
 
 function renderCashflow(m){
@@ -431,31 +696,62 @@ function renderCashflow(m){
   document.getElementById('cfFlow').innerHTML=h;
 }
 
-function renderCharts(m){
-  if(typeof Chart==='undefined')return;
-  const entries=Object.entries(m.alloc).filter(([,v])=>v>0);
-  const labels=entries.map(e=>e[0]), data=entries.map(e=>e[1]), colors=labels.map(catColor);
-  if(charts.alloc)charts.alloc.destroy();
-  charts.alloc=new Chart(document.getElementById('allocChart'),{type:'doughnut',
-    data:{labels,datasets:[{data,backgroundColor:colors,borderColor:'#181512',borderWidth:2}]},
-    options:{cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${aed(c.raw)} (${m.tA?(100*c.raw/m.tA).toFixed(1):0}%)`}}}}});
-  document.getElementById('allocLegend').innerHTML=entries.sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span class="dot" style="background:${catColor(k)}"></span><span class="nm">${k}</span><span class="pc">${m.tA?(100*v/m.tA).toFixed(1):0}%</span></div>`).join('');
+function renderSnapList(){
   const snaps=[...S.snaps].sort((a,b)=>a.date.localeCompare(b.date));
-  if(charts.trend)charts.trend.destroy();
-  charts.trend=new Chart(document.getElementById('trendChart'),{type:'line',
-    data:{labels:snaps.map(s=>s.date),datasets:[
-      {label:'Net Worth',data:snaps.map(s=>s.nw),borderColor:'#c9a86a',backgroundColor:'rgba(201,168,106,.10)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:'#c9a86a'},
-      {label:'Liquid NW',data:snaps.map(s=>s.liq),borderColor:'#7bbd9b',backgroundColor:'transparent',borderDash:[4,3],fill:false,tension:.3,pointRadius:2}
-    ]},
-    options:{plugins:{legend:{labels:{color:'#9c9183',font:{family:'IBM Plex Mono',size:10},boxWidth:12}},tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${aed(c.raw)}`}}},
-     scales:{x:{ticks:{color:'#6f655a',font:{size:10}},grid:{color:'#221e19'}},y:{ticks:{color:'#6f655a',font:{family:'IBM Plex Mono',size:10},callback:v=>fmt.format(v)},grid:{color:'#221e19'}}}}});
   const sl=document.getElementById('snapList');
   if(S.snaps.length){sl.style.display='block';
     sl.innerHTML=`<table><thead><tr><th>Date</th><th class="r">Net Worth</th><th class="r">Liquid</th><th></th></tr></thead><tbody>${snaps.slice().reverse().map(s=>`<tr><td style="font-family:var(--mono);font-size:12px">${s.date}</td><td class="r" style="font-family:var(--mono)">${aed(s.nw)}</td><td class="r" style="font-family:var(--mono);color:var(--muted)">${aed(s.liq)}</td><td><button class="del" data-snap="${s.date}">×</button></td></tr>`).join('')}</tbody></table>`;
   } else {sl.style.display='none';}
 }
+function renderCharts(m,gm){
+  renderSnapList();
+  if(typeof Chart==='undefined')return;
+  const tick=v=>PRIV?'···':fmt.format(v);
+  const entries=Object.entries(m.alloc).filter(([,v])=>v>0);
+  const labels=entries.map(e=>e[0]), data=entries.map(e=>e[1]), colors=labels.map(catColor);
+  if(charts.alloc)charts.alloc.destroy();
+  charts.alloc=new Chart(document.getElementById('allocChart'),{type:'doughnut',
+    data:{labels,datasets:[{data,backgroundColor:colors,borderColor:'#181512',borderWidth:2}]},
+    options:{cutout:'62%',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: ${aed(c.raw)} (${m.tA>0?(100*c.raw/m.tA).toFixed(1):0}%)`}}}}});
+  document.getElementById('allocLegend').innerHTML=entries.sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row"><span class="dot" style="background:${catColor(k)}"></span><span class="nm">${k}</span><span class="pc">${m.tA>0?(100*v/m.tA).toFixed(1):0}%</span></div>`).join('');
 
-function reqMonthly(pv,fv,years,r){const n=years*12,i=(r/100)/12;if(fv<=pv)return 0;if(i===0)return (fv-pv)/n;const g=Math.pow(1+i,n);return (fv-pv*g)*i/(g-1);}
+  const snaps=[...S.snaps].sort((a,b)=>a.date.localeCompare(b.date));
+  // Required-pace overlay: liquid NW must travel from today's level to the FI number by 31 Dec of the FI year.
+  const today=new Date().toISOString().slice(0,10);
+  const base=m.stressed?compute({stress:false}):m;
+  const startLiq=Math.max(base.liqNW,0), fiNum=gm?gm.fiNum:0;
+  const endDate=new Date(num(S.cfg.fiYear),11,31);
+  const daysTotal=(endDate-new Date(today))/86400000;
+  const trajOK=fiNum>0&&daysTotal>0;
+  let trajDates=[];
+  if(trajOK){
+    let d=new Date(today);
+    while(d<endDate){trajDates.push(d.toISOString().slice(0,10));d=new Date(d);d.setMonth(d.getMonth()+6);}
+    trajDates.push(endDate.toISOString().slice(0,10));
+  }
+  const allDates=[...new Set([...snaps.map(s=>s.date),...trajDates])].sort();
+  const byDate={}; snaps.forEach(s=>{byDate[s.date]=s;});
+  const trajVal=ds=>{
+    const d=(new Date(ds)-new Date(today))/86400000;
+    if(d<0)return null;
+    const f=Math.min(1,d/daysTotal);
+    if(startLiq<=0||fiNum<=startLiq*1e-9)return startLiq+(fiNum-startLiq)*f;          // degenerate → linear
+    if(startLiq>=fiNum)return fiNum;                                                  // already funded → hold the line
+    return startLiq*Math.pow(fiNum/startLiq,f);                                       // constant-growth pace
+  };
+  if(charts.trend)charts.trend.destroy();
+  const dsets=[
+    {label:'Net Worth',data:allDates.map(d=>byDate[d]?byDate[d].nw:null),borderColor:'#c9a86a',backgroundColor:'rgba(201,168,106,.10)',fill:true,tension:.3,pointRadius:3,pointBackgroundColor:'#c9a86a',spanGaps:true},
+    {label:'Liquid NW',data:allDates.map(d=>byDate[d]?byDate[d].liq:null),borderColor:'#7bbd9b',backgroundColor:'transparent',borderDash:[4,3],fill:false,tension:.3,pointRadius:2,spanGaps:true}
+  ];
+  if(trajOK)dsets.push({label:'Required pace → FI '+S.cfg.fiYear,data:allDates.map(d=>d>=today?trajVal(d):null),borderColor:'#86a0c2',backgroundColor:'transparent',borderDash:[7,5],fill:false,tension:.15,pointRadius:0,borderWidth:1.5,spanGaps:true});
+  charts.trend=new Chart(document.getElementById('trendChart'),{type:'line',
+    data:{labels:allDates,datasets:dsets},
+    options:{plugins:{legend:{labels:{color:'#a89e8f',font:{family:'IBM Plex Mono',size:10},boxWidth:12}},tooltip:{callbacks:{label:c=>c.raw==null?undefined:` ${c.dataset.label}: ${aed(c.raw)}`}}},
+     scales:{x:{ticks:{color:'#968b7d',font:{size:10},maxTicksLimit:9},grid:{color:'#221e19'}},y:{ticks:{color:'#968b7d',font:{family:'IBM Plex Mono',size:10},callback:tick},grid:{color:'#221e19'}}}}});
+}
+
+function reqMonthly(pv,fv,years,r){const n=years*12,i=(r/100)/12;if(n<=0)return 0;if(fv<=pv)return 0;if(i===0)return (fv-pv)/n;const g=Math.pow(1+i,n);const d=g-1;if(!isFinite(g)||d<=0)return 0;const out=(fv-pv*g)*i/d;return isFinite(out)?Math.max(out,0):0;}
 function cfNote(m,rm){
   if(m.incMo<=0)return "";
   const f=m.netCashMo;
@@ -463,27 +759,77 @@ function cfNote(m,rm){
   if(f>=0)return ` Your post-AGG free cash flow is only ${aed(f)}/mo — ${aed(rm-f)}/mo short.`;
   return ` You're cash-flow negative after AGG (${aed(-f)}/mo drawdown) — no room to fund this until the AGG pace eases or income rises.`;
 }
-function renderGoals(m){
-  const yr=new Date().getFullYear(); const inv=Math.max(m.liqNW,0);
-  const fiNum=S.cfg.swr>0?S.cfg.annualSpend/(S.cfg.swr/100):0;
-  const goals=[
-    {tag:"First business by 35",t:"Acquisition capital",target:S.cfg.bizTarget,year:S.cfg.bizYear,sub:"Equity to deploy into your first cash-flowing business (ex-property)."},
-    {tag:"Financial independence by 40",t:"FI number",target:fiNum,year:S.cfg.fiYear,sub:S.cfg.annualSpend>0?`= annual spend ${aed(S.cfg.annualSpend)} ÷ ${S.cfg.swr}% SWR`:"Set annual spend & SWR below to compute."}
-  ];
-  document.getElementById('goals').innerHTML=goals.map(g=>{
-    const p=g.target>0?Math.min(100,100*inv/g.target):0;
-    const yrs=Math.max(0,g.year-yr);
-    const rm=g.target>0&&yrs>0?reqMonthly(inv,g.target,yrs,S.cfg.ret):0;
+// One source of truth for both goals: standalone full-funding numbers AND a combined
+// check that never lets the same dirham of monthly cash flow count toward both.
+function goalMath(m){
+  const yr=new Date().getFullYear();
+  const inv=Math.max(m.liqNW,0);
+  const fiNum=(num(S.cfg.swr)>0&&num(S.cfg.annualSpend)>0)?num(S.cfg.annualSpend)/(num(S.cfg.swr)/100):0;
+  const mk=(key,tag,t,target,year,sub)=>{
+    target=num(target); year=num(year);
+    const yrs=Math.max(0,year-yr);
+    const p=target>0?Math.min(100,100*inv/target):0;
+    const active=target>0&&yrs>0&&p<100;
+    const rm=active?reqMonthly(inv,target,yrs,num(S.cfg.ret)):0;
+    return {key,tag,t,target,year,sub,yrs,p,rm,active,alloc:0,short:0};
+  };
+  const biz=mk('biz',"First business by 35","Acquisition capital",S.cfg.bizTarget,S.cfg.bizYear,"Equity to deploy into your first cash-flowing business (ex-property).");
+  const fi=mk('fi',"Financial independence by 40","FI number",fiNum,S.cfg.fiYear,
+    num(S.cfg.annualSpend)>0&&num(S.cfg.swr)>0?`= annual spend ${aed(S.cfg.annualSpend)} ÷ ${S.cfg.swr}% SWR`:"Set annual spend & SWR below to compute.");
+  const order=S.cfg.goalPriority==='biz-first'?[biz,fi]:[fi,biz];
+  const reqTotal=biz.rm+fi.rm;
+  let avail=Math.max(m.netCashMo,0);
+  order.forEach(g=>{if(g.active){g.alloc=Math.min(avail,g.rm);avail=Math.max(0,avail-g.alloc);g.short=Math.max(0,g.rm-g.alloc);}});
+  return {inv,fiNum,biz,fi,order,goals:[biz,fi],reqTotal,gap:m.netCashMo-reqTotal};
+}
+function renderGoals(m,gm){
+  const inv=gm.inv;
+  const cards=gm.goals.map(g=>{
     const fund=g.target<=0?`<span style="color:var(--faint)">Set a target amount to see the required monthly contribution.</span>`
-      :p>=100?`<b>Funded.</b> Investable liquid already meets this target.`
-      :yrs<=0?`<b>Target year reached.</b> Gap: ${aed(g.target-inv)}.`
-      :`To hit ${aed(g.target)} by ${g.year} (${yrs} yrs) at ${S.cfg.ret}% p.a., contribute <b>${aed(rm)}/month</b> from ${aed(inv)} today.${cfNote(m,rm)}`;
+      :g.p>=100?`<b>Funded.</b> Investable liquid already meets this target.`
+      :g.yrs<=0?`<b>Target year reached.</b> Gap: ${aed(g.target-inv)}.`
+      :`Standalone full funding: to hit ${aed(g.target)} by ${g.year} (${g.yrs} yrs) at ${S.cfg.ret}% p.a., contribute <b>${aed(g.rm)}/month</b> from ${aed(inv)} today.${cfNote(m,g.rm)}`;
     return `<div class="goal"><div class="gh"><span class="gt">${g.t}</span><span class="gtag">${g.tag}</span></div>
       <div class="gmeta" style="margin-top:8px"><span>Now: ${aed(inv)} invested</span><span>${g.sub}</span></div>
-      <div class="bar"><i style="width:${p}%"></i></div>
-      <div class="gmeta"><span>${p.toFixed(1)}% of ${aed(g.target)}</span><span>Target year ${g.year}</span></div>
+      <div class="bar"><i style="width:${g.p}%"></i></div>
+      <div class="gmeta"><span>${g.p.toFixed(1)}% of ${aed(g.target)}</span><span>Target year ${g.year}</span></div>
       <div class="funding">${fund}</div></div>`;
   }).join('');
+  const act=gm.goals.filter(g=>g.active);
+  let rc='';
+  if(act.length){
+    const ok=gm.gap>=0;
+    const seqRows=gm.order.filter(g=>g.active).map((g,i)=>{
+      const st=g.short<=0.5?`<span style="color:var(--green)">fully funded</span>`:`<span style="color:var(--red)">short ${aed(g.short)}/mo</span>`;
+      return `<div class="sr"><span class="who">${i+1}. ${g.t} (${g.year})</span><span>needs ${aed(g.rm)}/mo · gets ${aed(g.alloc)}/mo · ${st}</span></div>`;
+    }).join('');
+    rc=`<div class="goal"><div class="gh"><span class="gt">Combined funding reality check</span><span class="gtag">no double counting</span></div>
+      <div class="csub" style="margin:6px 0 0">Each goal above quotes its own standalone number as if it had your entire cash flow to itself. This check funds them from the <i>one</i> actual cash flow, in your priority order.</div>
+      <div class="rc-grid">
+        <div><span class="l">Required across active goals</span><span class="v">${aed(gm.reqTotal)}/mo</span></div>
+        <div><span class="l">Actual net cash flow</span><span class="v" style="color:${m.netCashMo>=0?'var(--green)':'var(--red)'}">${(m.netCashMo<0?'−':'')+aed(Math.abs(m.netCashMo))}/mo</span></div>
+        <div><span class="l">${ok?'Surplus':'Shortfall'}</span><span class="v" style="color:${ok?'var(--green)':'var(--red)'}">${(gm.gap<0?'−':'+')+aed(Math.abs(gm.gap))}/mo</span></div>
+      </div>
+      <div class="rc-seq">${seqRows}</div>
+      <div class="ordsel"><label>Sequencing</label>
+        <select id="goalOrderSel">
+          <option value="fi-first" ${S.cfg.goalPriority!=='biz-first'?'selected':''}>Freedom first — fund FI, then business</option>
+          <option value="biz-first" ${S.cfg.goalPriority==='biz-first'?'selected':''}>Business first — fund acquisition, then FI</option>
+        </select>
+      </div></div>`;
+  }
+  document.getElementById('goals').innerHTML=cards+rc;
+}
+function renderBadges(m,gm,warnCount){
+  const gb=g=>{
+    const nm=g.key==='fi'?'FI':'BIZ';
+    if(g.target<=0)return ['dim',nm+' · set target'];
+    if(g.p>=100)return ['ok',nm+' '+g.year+' · funded'];
+    if(g.yrs<=0)return ['bad',nm+' '+g.year+' · missed'];
+    return g.short<=0.5?['ok',nm+' '+g.year+' · on pace']:['bad',nm+' '+g.year+' · short '+aed(g.short)+'/mo'];
+  };
+  const chips=[gb(gm.fi),gb(gm.biz),warnCount===0?['ok','policy · clear']:['bad','policy · '+warnCount+' flag'+(warnCount>1?'s':'')]];
+  document.getElementById('paceBadges').innerHTML=chips.map(([c,t])=>`<span class="chip ${c}">${t}</span>`).join('');
 }
 function renderAssump(){
   const f=[
@@ -495,7 +841,8 @@ function renderAssump(){
 }
 
 function renderAlerts(m){
-  const A=[]; const cl=m.liq?100*m.crypto/m.liq:0;
+  const A=[]; const cl=m.liq>0?100*m.crypto/m.liq:0;
+  if(m.stressed)A.push(['note','▼',`<b>Scenario active</b> — equities −${STRESS.eq}%, crypto −${STRESS.crypto}%, real estate −${STRESS.re}%. Every figure on this page is stressed; nothing is saved. Clear the stress test to see actuals.`]);
   if(m.liq>0){
     if(cl>S.cfg.cryptoHigh)A.push(['warn','!',`Crypto is <b>${cl.toFixed(1)}%</b> of liquid assets — above your ${S.cfg.cryptoHigh}% ceiling. Trim or let equities dilute it.`]);
     else if(cl<S.cfg.cryptoLow&&m.crypto>0)A.push(['note','·',`Crypto is <b>${cl.toFixed(1)}%</b> of liquid — below your ${S.cfg.cryptoLow}% floor. Inside policy to top up if conviction holds.`]);
@@ -512,33 +859,181 @@ function renderAlerts(m){
   if(m.futL>0){const cover=m.liqNW>0?m.liqNW/m.futL:0;
     if(cover<1)A.push(['warn','!',`Future commitments (${aed(m.futL)}, mainly the AGG handover) exceed investable liquid (${aed(m.liqNW)}). Build a dedicated sinking fund — don't plan to fire-sale equities in 2029.`]);
     else A.push(['note','·',`Investable liquid covers future commitments ${cover.toFixed(1)}×. Ring-fence the AGG handover cash separately.`]);}
-  const eqL=m.liq?100*m.equities/m.liq:0;
+  const eqL=m.liq>0?100*m.equities/m.liq:0;
   if(m.liq>0&&eqL<40&&m.tA>0)A.push(['note','·',`Equities are only <b>${eqL.toFixed(1)}%</b> of liquid. Your policy makes broad equities the core engine — check whether cash is sitting idle.`]);
   if(!A.length)A.push(['note','·','Enter your figures and planning assumptions to activate policy checks.']);
   document.getElementById('alerts').innerHTML=A.map(([c,i,t])=>`<div class="alert ${c}"><span class="ic">${i}</span><span class="tx">${t}</span></div>`).join('');
+  return A.filter(x=>x[0]==='warn').length;
 }
 
 function derive(){
-  const m=compute();
-  renderKPIs(m); renderCashflow(m); renderRE(m); renderCharts(m); renderGoals(m); renderAlerts(m);
+  PRIV=!!S.cfg.privacy;
+  document.body.classList.toggle('priv',PRIV);
+  document.body.classList.toggle('stressed',stressOn());
+  document.getElementById('privacyBtn').setAttribute('aria-pressed',String(PRIV));
+  document.getElementById('privacyLbl').textContent=PRIV?"Unmask":"Privacy";
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.view===(S.cfg.view||'net')));
+  const m=compute(); const gm=goalMath(m);
+  const warnCount=renderAlerts(m);
+  renderKPIs(m); renderPillars(m); renderCashflow(m); renderRE(m); renderAmort(); renderCharts(m,gm); renderGoals(m,gm); renderBadges(m,gm,warnCount);
+  document.getElementById('assetTotalLbl').textContent="Total Assets (AED"+(m.view==='net'?", my share":"")+")";
+  document.getElementById('liabTotalLbl').textContent="Total Liabilities (AED"+(m.view==='net'?", my share":"")+")";
   document.getElementById('assetTotal').textContent=aed(m.tA);
   document.getElementById('liabTotal').textContent=aed(m.totL);
   document.getElementById('incTotal').textContent=aed(m.incAnnual);
 }
 function fullRender(){renderAssets();renderLiab();renderIncome();renderAssump();derive();document.getElementById('banner').className="banner"+(isExample?" show":"");}
 
+// ——— one-page print summary (real figures, my-share basis, scenario excluded) ———
+function buildPrint(){
+  const mn=compute({view:'net',stress:false}), mg=compute({view:'gross',stress:false}), gm=goalMath(mn);
+  const today=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+  const bar=p=>`<div class="pv-bar"><i style="width:${Math.min(100,Math.max(0,p))}%"></i></div>`;
+  const nwp=v=>mn.nwCur>0?(100*v/mn.nwCur).toFixed(1)+"%":"—";
+  const goalRows=gm.goals.map(g=>g.target<=0?'' :
+    `<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;font-size:12.5px"><b>${g.t} — ${g.year}</b><span style="font-family:var(--mono)">${g.p.toFixed(1)}% of ${aedRaw(g.target)}</span></div>${bar(g.p)}
+     <div style="font-size:11px;color:#666">${g.active?`requires ${aedRaw(g.rm)}/mo standalone · sequenced funding ${aedRaw(g.alloc)}/mo${g.short>0.5?` · short ${aedRaw(g.short)}/mo`:''}`:g.p>=100?'funded':'target year reached'}</div></div>`).join('');
+  document.getElementById('printView').innerHTML=`
+    <div class="pv-eyebrow">Family Holding Co. — Private Ledger</div>
+    <h1>Net Worth Summary</h1>
+    <div class="pv-date">Prepared ${today} · all values AED · USD/AED ${rate().toFixed(4)}</div>
+    <div class="pv-hero">
+      <div><span class="l">Net worth — my share</span><span class="v">${aedRaw(mn.nwCur)}</span></div>
+      <div><span class="l">Net worth — household</span><span class="v">${aedRaw(mg.nwCur)}</span></div>
+      <div><span class="l">Liquid net worth</span><span class="v">${aedRaw(mn.liqNW)}</span></div>
+    </div>
+    <h2>Three Pillars (my share)</h2>
+    <table><thead><tr><th>Pillar</th><th class="r">AED</th><th class="r">% of net worth</th></tr></thead><tbody>
+      <tr><td>Public Equities</td><td class="r">${aedRaw(mn.pubEq)}</td><td class="r">${nwp(mn.pubEq)}</td></tr>
+      <tr><td>Real Estate Equity</td><td class="r">${aedRaw(mn.reEquity)}</td><td class="r">${nwp(mn.reEquity)}</td></tr>
+      <tr><td>Private / Business Capital</td><td class="r">${aedRaw(mn.privCap)}</td><td class="r">${nwp(mn.privCap)}</td></tr>
+      <tr><td style="color:#777">Reserves, crypto & other, less current debt</td><td class="r" style="color:#777">${aedRaw(mn.nwCur-mn.pubEq-mn.reEquity-mn.privCap)}</td><td class="r" style="color:#777">${nwp(mn.nwCur-mn.pubEq-mn.reEquity-mn.privCap)}</td></tr>
+    </tbody></table>
+    <h2>Goals</h2>${goalRows||'<div style="font-size:12px;color:#777">No goal targets set.</div>'}
+    <h2>Key Figures</h2>
+    <table><tbody>
+      <tr><td>Gross income</td><td class="r">${aedRaw(mn.incMo)}/mo</td><td>Net cash flow (post-AGG)</td><td class="r">${aedRaw(mn.netCashMo)}/mo</td></tr>
+      <tr><td>Emergency buffer</td><td class="r">${aedRaw(mn.buffer)}</td><td>Buffer coverage</td><td class="r">${num(S.cfg.annualSpend)>0?(mn.buffer/(num(S.cfg.annualSpend)/12)).toFixed(1)+' months':'—'}</td></tr>
+      <tr><td>Real-estate LTV</td><td class="r">${mn.ltv.toFixed(1)}%</td><td>Debt + commitments</td><td class="r">${aedRaw(mn.totL)}</td></tr>
+    </tbody></table>
+    <div class="pv-foot">Private summary generated from the Net Worth Command Center. Figures are user-maintained; property values from most recent logged comps. Not investment advice.</div>`;
+}
+
+// ——— live revaluation via the IBKR MCP connector (artifact runtime only) ———
+// Calls the Anthropic API directly from the browser (no client key inside a claude.ai
+// artifact), asks it to read IBKR positions + web-price crypto, and returns proposals.
+// Nothing is written to the ledger until each row is explicitly ticked and applied.
+async function refreshFromIBKR(){
+  const panel=document.getElementById('refreshPanel');
+  const btn=document.getElementById('ibkrBtn');
+  btn.disabled=true; btn.textContent="Contacting IBKR…";
+  panel.innerHTML=`<div class="alert note" style="margin-top:12px"><span class="ic">…</span><span class="tx">Pulling live positions through the IBKR connector and pricing crypto via web search. This can take ~30 seconds.</span></div>`;
+  try{
+    const holdings=S.assets.filter(a=>a.liquid&&['Equities','Crypto','Money Market','Cash','Gold'].includes(a.cat))
+      .map(a=>({id:a.id,name:a.name,cat:a.cat,cur:a.cur,val:num(a.val)}));
+    if(!holdings.length)throw new Error("no liquid holdings to revalue");
+    const res=await fetch("https://api.anthropic.com/v1/messages",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        model:"claude-sonnet-4-6",max_tokens:3000,
+        mcp_servers:[{type:"url",url:"https://api.ibkr.com/v1/api/mcp",name:"ibkr"}],
+        tools:[{type:"web_search_20250305",name:"web_search",max_uses:3}],
+        messages:[{role:"user",content:
+`These are liquid rows from my personal net-worth ledger (JSON): ${JSON.stringify(holdings)}
+
+1. Use the IBKR tools to read my current positions and cash balances.
+2. Match IBKR holdings to ledger rows by name and asset class. For crypto rows, price the coins at current market via web search instead.
+3. Reply with ONLY a JSON array — no prose, no code fences: [{"id":"<ledger row id>","newValue":<number, in that row's cur currency>,"basis":"<one-line source note>"}]. Include only rows you can value confidently; skip the rest.`}]
+      })
+    });
+    if(!res.ok)throw new Error("API returned "+res.status);
+    const data=await res.json();
+    const txt=(data.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('\n');
+    const mjson=txt.match(/\[[\s\S]*\]/);
+    if(!mjson)throw new Error("no parseable proposals in the response");
+    const props=JSON.parse(mjson[0]).filter(p=>p&&p.id&&isFinite(num(p.newValue))&&num(p.newValue)>=0&&S.assets.some(a=>a.id===p.id));
+    if(!props.length){
+      panel.innerHTML=`<div class="alert note" style="margin-top:12px"><span class="ic">·</span><span class="tx">No confident valuations came back — nothing was changed. Check that the IBKR connector is linked to your Claude.ai account.</span></div>`;
+    }else renderRefreshProposals(props);
+  }catch(err){
+    panel.innerHTML=`<div class="alert warn" style="margin-top:12px"><span class="ic">!</span><span class="tx"><b>Refresh failed:</b> ${esc(err.message)}. Nothing was changed. This feature needs the app running as a Claude.ai Artifact with the Interactive Brokers connector enabled.</span></div>`;
+  }finally{btn.disabled=false;btn.textContent="Refresh from IBKR";}
+}
+function renderRefreshProposals(props){
+  const panel=document.getElementById('refreshPanel');
+  const today=new Date().toISOString().slice(0,10);
+  panel.innerHTML=`<div class="card" style="margin-top:12px"><h3>Proposed revaluations</h3>
+    <div class="csub">Review each line. Nothing touches the ledger until you press Apply — unticked rows are ignored.</div>
+    <div class="tbl-wrap"><table style="min-width:560px"><thead><tr><th style="width:6%"></th><th>Holding</th><th class="r">On ledger</th><th class="r">Proposed</th><th>Basis</th></tr></thead><tbody>
+    ${props.map((p,i)=>{const a=S.assets.find(x=>x.id===p.id);const nv=num(p.newValue),d=nv-num(a.val);
+      return `<tr><td class="cell-chk"><input type="checkbox" class="propChk" data-i="${i}" checked></td>
+        <td>${esc(a.name)}</td>
+        <td class="r" style="font-family:var(--mono)">${esc(a.cur)} ${fmt.format(num(a.val))}</td>
+        <td class="r" style="font-family:var(--mono);color:${d>=0?'var(--green)':'var(--red)'}">${esc(a.cur)} ${fmt.format(nv)}</td>
+        <td style="color:var(--faint);font-size:12px">${esc(p.basis||'')}</td></tr>`;}).join('')}
+    </tbody></table></div>
+    <div class="tbl-actions"><button class="btn primary" id="applyProps">Apply Ticked</button><button class="btn ghost" id="dismissProps">Dismiss All</button></div></div>`;
+  document.getElementById('applyProps').onclick=()=>{
+    let n=0;
+    panel.querySelectorAll('.propChk').forEach(c=>{
+      if(!c.checked)return;
+      const p=props[+c.dataset.i], a=S.assets.find(x=>x.id===p.id); if(!a)return;
+      a.val=num(p.newValue); a.valued=today; n++;
+    });
+    queueSave(); renderAssets(); derive(); panel.innerHTML='';
+    setSave(n+" revaluation"+(n===1?"":"s")+" applied · "+today);
+  };
+  document.getElementById('dismissProps').onclick=()=>{panel.innerHTML='';setSave("Proposals dismissed — ledger untouched");};
+}
+
+// ——— CSV export (gross figures + ownership, so the sheet can rebuild either view) ———
+function toCSV(rows){return rows.map(r=>r.map(c=>{c=c==null?'':String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',')).join('\n');}
+function shipCSV(name,text){
+  try{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));
+    a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  }catch(e){}
+  document.getElementById('ioBox').value=text;
+  setSave("CSV exported — also copied into the backup box");
+}
+
+// Two-tap delete confirmation. window.confirm() is unreliable inside the sandboxed
+// artifact iframe, so the first tap arms the button (red, 2.6s) and the second commits.
+function armConfirm(btn,label){
+  if(btn.dataset.armed==='1'){clearTimeout(btn._t);btn.dataset.armed='';btn.classList.remove('armed');return true;}
+  btn.dataset.armed='1'; btn.classList.add('armed');
+  const prev=btn.innerHTML; btn.innerHTML=label||'sure?';
+  btn._t=setTimeout(()=>{btn.dataset.armed='';btn.classList.remove('armed');btn.innerHTML=prev;},2600);
+  return false;
+}
+function pushSnap(date,nwOverride,liqOverride){
+  const mn=compute({view:'net',stress:false}), mg=compute({view:'gross',stress:false});
+  const snap={date,
+    nw:nwOverride==null?mn.nwCur:nwOverride,
+    liq:liqOverride==null?mn.liqNW:liqOverride,
+    assets:mn.tA, liab:mn.nowL,
+    nwGross:nwOverride==null?mg.nwCur:nwOverride,
+    liqGross:liqOverride==null?mg.liqNW:liqOverride};
+  S.snaps=S.snaps.filter(s=>s.date!==date); S.snaps.push(snap);
+  setKey(KEYS.snaps,S.snaps); derive();
+}
 function bind(){
   document.getElementById('assetBody').addEventListener('change',e=>{
     const tr=e.target.closest('tr'); if(!tr)return; const a=S.assets.find(x=>x.id===tr.dataset.id); if(!a)return;
     const f=e.target.dataset.f; if(!f)return;
-    a[f]=f==='liquid'?e.target.checked:f==='val'?num(e.target.value):e.target.value;
+    a[f]=f==='liquid'?e.target.checked:f==='val'?num(e.target.value):f==='ownershipPct'?clampPct(e.target.value):e.target.value;
+    if(f==='ownershipPct')e.target.value=a[f];
     isExample=false; queueSave(); derive();
   });
   document.getElementById('liabBody').addEventListener('change',e=>{
     const tr=e.target.closest('tr'); if(!tr)return; const l=S.liab.find(x=>x.id===tr.dataset.id); if(!l)return;
     const f=e.target.dataset.f; if(!f)return;
-    l[f]=(f==='val'||f==='pmt')?num(e.target.value):e.target.value;
-    isExample=false; queueSave(); derive();
+    l[f]=(f==='val'||f==='pmt')?num(e.target.value):f==='ownershipPct'?clampPct(e.target.value):e.target.value;
+    if(f==='ownershipPct')e.target.value=l[f];
+    isExample=false; queueSave();
+    if(f==='kind')renderLiab();
+    derive();
   });
   document.getElementById('incBody').addEventListener('change',e=>{
     const tr=e.target.closest('tr'); if(!tr)return; const x=S.income.find(z=>z.id===tr.dataset.id); if(!x)return;
@@ -546,49 +1041,108 @@ function bind(){
     x[f]=f==='amount'?num(e.target.value):e.target.value;
     queueSave(); derive();
   });
-  document.body.addEventListener('click',e=>{
-    if(e.target.dataset.del==='a'){const tr=e.target.closest('tr');S.assets=S.assets.filter(x=>x.id!==tr.dataset.id);queueSave();renderAssets();derive();}
-    if(e.target.dataset.del==='l'){const tr=e.target.closest('tr');S.liab=S.liab.filter(x=>x.id!==tr.dataset.id);queueSave();renderLiab();derive();}
-    if(e.target.dataset.del==='i'){const tr=e.target.closest('tr');S.income=S.income.filter(z=>z.id!==tr.dataset.id);queueSave();renderIncome();derive();}
-    if(e.target.dataset.snap){S.snaps=S.snaps.filter(s=>s.date!==e.target.dataset.snap);setKey(KEYS.snaps,S.snaps);derive();}
+  document.getElementById('mortAmort').addEventListener('change',e=>{
+    const box=e.target.closest('.mort'); if(!box)return;
+    const l=S.liab.find(x=>x.id===box.dataset.mort); if(!l)return;
+    const f=e.target.dataset.mf; if(!f)return;
+    l[f]=num(e.target.value);
+    queueSave(); derive();
   });
-  document.getElementById('addAsset').onclick=()=>{S.assets.push({id:id(),name:"New holding",cat:"Cash",cur:"AED",val:0,liquid:true,valued:"",note:""});queueSave();renderAssets();derive();};
-  document.getElementById('addLiab').onclick=()=>{S.liab.push({id:id(),name:"New obligation",kind:"current",cur:"AED",val:0,pmt:0,due:"",note:""});queueSave();renderLiab();derive();};
+  document.getElementById('goals').addEventListener('change',e=>{
+    if(e.target.id==='goalOrderSel'){S.cfg.goalPriority=e.target.value;queueSave();derive();}
+  });
+  document.body.addEventListener('click',e=>{
+    const b=e.target.closest?e.target.closest('.del'):null;
+    if(!b)return;
+    if(b.dataset.del==='a'){if(!armConfirm(b))return;const tr=b.closest('tr');S.assets=S.assets.filter(x=>x.id!==tr.dataset.id);queueSave();renderAssets();derive();}
+    else if(b.dataset.del==='l'){if(!armConfirm(b))return;const tr=b.closest('tr');S.liab=S.liab.filter(x=>x.id!==tr.dataset.id);queueSave();renderLiab();derive();}
+    else if(b.dataset.del==='i'){if(!armConfirm(b))return;const tr=b.closest('tr');S.income=S.income.filter(z=>z.id!==tr.dataset.id);queueSave();renderIncome();derive();}
+    else if(b.dataset.snap){if(!armConfirm(b))return;S.snaps=S.snaps.filter(s=>s.date!==b.dataset.snap);setKey(KEYS.snaps,S.snaps);derive();}
+  });
+  document.getElementById('viewSeg').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b||!b.dataset.view)return;
+    S.cfg.view=b.dataset.view; queueSave(); derive();
+  });
+  document.getElementById('privacyBtn').onclick=()=>{S.cfg.privacy=!S.cfg.privacy;queueSave();derive();};
+  document.getElementById('printBtn').onclick=()=>{buildPrint();window.print();};
+  window.addEventListener('beforeprint',buildPrint);
+  const stSel=(id,k)=>{document.getElementById(id).addEventListener('change',e=>{STRESS[k]=num(e.target.value);derive();});};
+  stSel('stEq','eq'); stSel('stCr','crypto'); stSel('stRe','re');
+  document.getElementById('stReset').onclick=()=>{STRESS={eq:0,crypto:0,re:0};['stEq','stCr','stRe'].forEach(i=>document.getElementById(i).value="0");derive();};
+  document.getElementById('addAsset').onclick=()=>{S.assets.push(migrateA({id:id(),name:"New holding",cat:"Cash",cur:"AED",val:0,liquid:true}));queueSave();renderAssets();derive();};
+  document.getElementById('addLiab').onclick=()=>{S.liab.push(migrateL({id:id(),name:"New obligation",kind:"current",cur:"AED",val:0,pmt:0}));queueSave();renderLiab();derive();};
   document.getElementById('addInc').onclick=()=>{S.income.push({id:id(),name:"New income",type:"Other",amount:0,freq:"Monthly",note:""});queueSave();renderIncome();derive();};
   document.getElementById('assump').addEventListener('change',e=>{const k=e.target.dataset.cfg;if(!k)return;S.cfg[k]=num(e.target.value);queueSave();derive();});
-  document.getElementById('snapBtn').onclick=()=>{const m=compute();const d=new Date().toISOString().slice(0,10);S.snaps=S.snaps.filter(s=>s.date!==d);S.snaps.push({date:d,nw:m.nwCur,liq:m.liqNW,assets:m.tA,liab:m.nowL});setKey(KEYS.snaps,S.snaps);derive();setSave("Snapshot saved · "+d);};
+  document.getElementById('snapBtn').onclick=()=>{const d=new Date().toISOString().slice(0,10);pushSnap(d,null,null);setSave("Snapshot saved · "+d);};
+  document.getElementById('bfBtn').onclick=()=>{
+    const d=document.getElementById('bfDate').value;
+    if(!d){setSave("Pick a date for the backdated snapshot",true);return;}
+    if(d>new Date().toISOString().slice(0,10)){setSave("Snapshot date can't be in the future",true);return;}
+    const nwRaw=document.getElementById('bfNW').value.trim(), liqRaw=document.getElementById('bfLiq').value.trim();
+    pushSnap(d,nwRaw===''?null:num(nwRaw),liqRaw===''?null:num(liqRaw));
+    document.getElementById('bfNW').value=''; document.getElementById('bfLiq').value='';
+    setSave("Backdated snapshot saved · "+d);
+  };
+  document.getElementById('ibkrBtn').onclick=refreshFromIBKR;
+  document.getElementById('csvAssets').onclick=()=>{
+    const rows=[["Holding","Class","Currency","Value (native, gross)","Ownership %","My share (AED)","Liquid","Last valued","Note"]];
+    S.assets.forEach(a=>{const pc=a.ownershipPct==null?100:clampPct(a.ownershipPct);
+      rows.push([a.name,a.cat,a.cur,num(a.val),pc,Math.round(toAED(a.val,a.cur)*pc/100),a.liquid?"yes":"no",a.valued||"",a.note||""]);});
+    shipCSV("assets-"+new Date().toISOString().slice(0,10)+".csv",toCSV(rows));
+  };
+  document.getElementById('csvLiab').onclick=()=>{
+    const rows=[["Obligation","Type","Currency","Balance (native, gross)","Monthly payment","Ownership %","My share (AED)","Original principal","Rate % p.a.","Term (months)","Due","Note"]];
+    S.liab.forEach(l=>{const pc=l.ownershipPct==null?100:clampPct(l.ownershipPct);
+      rows.push([l.name,l.kind,l.cur,num(l.val),num(l.pmt),pc,Math.round(toAED(l.val,l.cur)*pc/100),num(l.originalPrincipal),num(l.rateAnnual),num(l.termMonths),l.due||"",l.note||""]);});
+    shipCSV("liabilities-"+new Date().toISOString().slice(0,10)+".csv",toCSV(rows));
+  };
   document.getElementById('exportBtn').onclick=()=>{document.getElementById('ioBox').value=JSON.stringify(S,null,2);};
   document.getElementById('importBtn').onclick=()=>{
     try{const o=JSON.parse(document.getElementById('ioBox').value);
       if(o.assets)S.assets=o.assets.map(migrateA); if(o.liab)S.liab=o.liab.map(migrateL);
-      if(o.income)S.income=o.income.map(migrateI); if(o.snaps)S.snaps=o.snaps; if(o.cfg)S.cfg={...DEF_CFG,...o.cfg};
+      if(o.income)S.income=o.income.map(migrateI);
+      if(o.snaps)S.snaps=(Array.isArray(o.snaps)?o.snaps:[]).map(migrateS).filter(s=>s.date);
+      if(o.cfg)S.cfg={...DEF_CFG,...o.cfg};
       isExample=false; queueSave(); setKey(KEYS.snaps,S.snaps); fullRender(); setSave("Imported ✓");
     }catch(err){setSave("Invalid JSON",true);}
   };
-  document.getElementById('resetBtn').onclick=()=>{S={assets:[],liab:[],snaps:[],income:[],cfg:{...DEF_CFG}};isExample=false;setKey(KEYS.assets,[]);setKey(KEYS.liab,[]);setKey(KEYS.snaps,[]);setKey(KEYS.income,[]);setKey(KEYS.cfg,S.cfg);fullRender();setSave("Ledger cleared");};
+  document.getElementById('resetBtn').onclick=e=>{
+    if(!armConfirm(e.target,"Tap again to erase"))return;
+    S={assets:[],liab:[],snaps:[],income:[],cfg:{...DEF_CFG}};isExample=false;
+    setKey(KEYS.assets,[]);setKey(KEYS.liab,[]);setKey(KEYS.snaps,[]);setKey(KEYS.income,[]);setKey(KEYS.cfg,S.cfg);
+    fullRender();setSave("Ledger cleared");
+  };
 }
 
-function migrateA(a){return {id:a.id||id(),name:a.name||"",cat:a.cat||"Cash",cur:a.cur||"AED",val:num(a.val),liquid:!!a.liquid,valued:a.valued||"",note:a.note||""}}
-function migrateL(l){return {id:l.id||id(),name:l.name||"",kind:l.kind||"current",cur:l.cur||"AED",val:num(l.val),pmt:num(l.pmt),due:l.due||"",note:l.note||""}}
+// Migrations backfill every new field on old records — never destructive.
+// ownershipPct defaults to 100 (sole ownership); mortgage terms default to 0 (= "not set").
+function migrateA(a){return {id:a.id||id(),name:a.name||"",cat:a.cat||"Cash",cur:a.cur||"AED",val:num(a.val),liquid:!!a.liquid,valued:a.valued||"",note:a.note||"",
+  ownershipPct:a.ownershipPct==null?100:clampPct(a.ownershipPct)}}
+function migrateL(l){return {id:l.id||id(),name:l.name||"",kind:l.kind||"current",cur:l.cur||"AED",val:num(l.val),pmt:num(l.pmt),due:l.due||"",note:l.note||"",
+  ownershipPct:l.ownershipPct==null?100:clampPct(l.ownershipPct),originalPrincipal:num(l.originalPrincipal),rateAnnual:num(l.rateAnnual),termMonths:num(l.termMonths)}}
 function migrateI(x){return {id:x.id||id(),name:x.name||"",type:x.type||"Other",amount:num(x.amount),freq:x.freq||"Monthly",note:x.note||""}}
+function migrateS(s){s=s||{};return {date:String(s.date||'').slice(0,10),nw:num(s.nw),liq:num(s.liq),assets:num(s.assets),liab:num(s.liab),
+  nwGross:s.nwGross==null?num(s.nw):num(s.nwGross),liqGross:s.liqGross==null?num(s.liq):num(s.liqGross)}}
 
 (async function(){
   const c=await getKey(KEYS.cfg,null);
   const fresh=!c||c._seed!==SEED_TAG;
   if(fresh){
-    S.assets=DEF_ASSETS.map(migrateA); S.liab=DEF_LIAB.map(migrateL); S.snaps=[...DEF_SNAPS];
+    S.assets=DEF_ASSETS.map(migrateA); S.liab=DEF_LIAB.map(migrateL); S.snaps=DEF_SNAPS.map(migrateS);
     S.cfg={...DEF_CFG,...(c||{}),_seed:SEED_TAG};
     await setKey(KEYS.assets,S.assets); await setKey(KEYS.liab,S.liab); await setKey(KEYS.snaps,S.snaps); await setKey(KEYS.cfg,S.cfg);
   } else {
     const a=await getKey(KEYS.assets,null), l=await getKey(KEYS.liab,null), s=await getKey(KEYS.snaps,null);
     S.assets=a?a.map(migrateA):DEF_ASSETS.map(migrateA);
     S.liab=l?l.map(migrateL):DEF_LIAB.map(migrateL);
-    S.snaps=s||[...DEF_SNAPS];
+    S.snaps=(s||DEF_SNAPS).map(migrateS).filter(x=>x.date);
     S.cfg={...DEF_CFG,...c};
   }
   const inc=await getKey(KEYS.income,null);
   S.income=inc?inc.map(migrateI):[...DEF_INCOME];
   if(!inc)await setKey(KEYS.income,S.income);
+  document.querySelectorAll('.sec-h .n').forEach((el,i)=>el.textContent=String(i+1).padStart(2,'0'));
+  const bf=document.getElementById('bfDate'); if(bf)bf.value=new Date().toISOString().slice(0,10);
   isExample=false; bind(); fullRender();
   setSave(fresh?"Loaded your saved ledger ✓":"Loaded from saved ledger");
 })();
